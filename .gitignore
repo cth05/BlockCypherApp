@@ -1,0 +1,11 @@
+# Token BlockCypher - không đưa lên Git
+token.txt
+
+# File đề bài của môn học
+*.pdf
+
+# File build của .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
