@@ -43,12 +43,31 @@ BlockCypherApp/
 ├── Services/
 │   └── BlockCypherService.cs      # Gọi BlockCypher API
 └── Models/                        # Class chứa dữ liệu trả về
-    ├── ChainInfo.cs
-    ├── Block.cs
-    ├── Transaction.cs
-    ├── AddressInfo.cs
-    └── Coin.cs
+    ├── ChainInfo.cs               # ChainInfo
+    ├── Block.cs                   # Block
+    ├── Transaction.cs             # Transaction, TxInput, TxOutput
+    ├── AddressInfo.cs             # AddressInfo, TxRef
+    └── Coin.cs                    # Coin (cấu hình chain), ApiError
 ```
+
+### Quy ước đặt tên trong Models
+
+Thuộc tính của các class dữ liệu được đặt **trùng tên với key JSON** trong [tài liệu BlockCypher](https://www.blockcypher.com/dev/bitcoin/) (kiểu snake_case), nên Newtonsoft.Json tự gán dữ liệu mà không cần cấu hình thêm và có thể đối chiếu code thẳng với tài liệu:
+
+```csharp
+public class Block
+{
+    public string hash { get; set; }
+    public string prev_block { get; set; }   // JSON: "prev_block"
+    public string mrkl_root { get; set; }    // JSON: "mrkl_root"
+    public ulong nonce { get; set; }
+    public List<string> txids { get; set; }
+}
+```
+
+Một số ví dụ khác: `block_height`, `execution_error` (Transaction), `final_balance`, `txrefs` (AddressInfo), `high_fee_per_kb`, `high_gas_price` (ChainInfo).
+
+Riêng class `Coin` không đọc từ API nên vẫn dùng tên kiểu C# (`Name`, `Path`, `Symbol`, `Decimals`).
 
 ## Cách chạy
 
