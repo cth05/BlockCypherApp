@@ -25,6 +25,6 @@ namespace BlockCypherApp.Models
     // Lỗi API trả về, vd: {"error": "..."}
     public class ApiError
     {
-        public string Error { get; set; }
+        public string error { get; set; }
     }
 }

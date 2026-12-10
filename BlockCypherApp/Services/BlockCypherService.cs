@@ -70,8 +70,8 @@ namespace BlockCypherApp.Services
                     try
                     {
                         var err = JsonConvert.DeserializeObject<ApiError>(json);
-                        if (err != null && err.Error != null)
-                            msg += " - " + err.Error;
+                        if (err != null && err.error != null)
+                            msg += " - " + err.error;
                     }
                     catch { }
 
